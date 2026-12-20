@@ -15,8 +15,13 @@ function resonanceCatalog() {
       data.tracks.length > 2000
     )
       throw Error('Invalid catalog');
+    // The four players that bundle this set read only the original tracks field.
+    const legacy = data.legacyTracks === undefined ? [] : data.legacyTracks;
+    if (!Array.isArray(legacy) || data.tracks.length + legacy.length > 2000)
+      throw Error('Invalid legacy list');
     const unique = new Set();
-    return data.tracks.map(({ id, ext, artist, title }) => {
+    const files = new Set();
+    function song({ id, ext, artist, title, file }, linked) {
       if (
         typeof id !== 'string' ||
         !/^[a-f0-9]{64}$/.test(id) ||
@@ -26,8 +31,25 @@ function resonanceCatalog() {
       )
         throw Error('Invalid song');
       unique.add(id);
-      return { id: 'rs-' + id, artist, title, ext, src: new URL('audio/' + id + '.' + ext, root).href };
-    });
+      let src;
+      if (linked) {
+        if (
+          ext !== 'm4a' ||
+          typeof file !== 'string' ||
+          !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}[.]m4a$/.test(file) ||
+          files.has(file)
+        )
+          throw Error('Invalid legacy filename');
+        files.add(file);
+        src = new URL(file, 'https://benamuwo.me/seventh-seat/audio/').href;
+      } else {
+        src = new URL('audio/' + id + '.' + ext, root).href;
+      }
+      return { id: 'rs-' + id, artist, title, ext, src };
+    }
+    const hosted = data.tracks.map((t) => song(t, false));
+    hosted.splice(3, 0, ...legacy.map((t) => song(t, true)));
+    return hosted;
   }
   // Additions never reorder a running playlist. Retirements take effect next visit.
   function append(list) {

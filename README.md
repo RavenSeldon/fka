@@ -24,4 +24,4 @@ The optional offline render script needs Python, NumPy and LAME. Run `python3 to
 
 ## Resonance
 
-New public songs appear under Playlist → Resonance. Unedited default playlists grow automatically. Reordering, removing, importing a playlist or adding private music keeps your personal queue separate. A check mark means a song is already in your queue. Browser imports never publish. The three originals keep their local paths, old IDs and artwork.
+New public songs appear under Playlist → Resonance. Unedited default playlists grow automatically. Reordering, removing, importing a playlist or adding private music keeps your personal queue separate. A check mark means a song is already in your queue. Browser imports never publish. The three originals keep their local paths, old IDs and artwork. The default eleven-song queue opens with those three, then plays Fission, Sirens, Mercury, Lament, Good, Mind Loaded, Requiem and Listen. The eight linked recordings require network access.

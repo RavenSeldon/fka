@@ -18,7 +18,9 @@ Three original illustrations from Ben's Maitrādvaita interiors are distributed 
 
 ## Audio
 
-The music in `assets/music/` and the weather in `assets/ambience/` are new renders made for this site. The project includes [the offline score](tools/score.py). Notes, timing, synthesis, delay, percussion, filtered noise and individual drops are specified there. No samples or third-party recordings are used. The MP3s were encoded with LAME. User imports stay in the browser.
+The music in `assets/music/` and the weather in `assets/ambience/` are new renders made for this site. The project includes [the offline score](tools/score.py). Notes, timing, synthesis, delay, percussion, filtered noise and individual drops are specified there. These bundled renders contain no samples or third-party recordings. The MP3s were encoded with LAME. User imports stay in the browser.
+
+The default queue also links eight recordings from the existing Rushi soundtrack via [Resonance](https://benamuwo.me/resonance/library.json). Those M4A files remain at their existing Seventh Seat addresses. Display names follow the original playlist. Credits follow embedded tags where available. Good and Requiem have no recorded artist in their tags. No ownership or redistribution licence is claimed for the linked recordings.
 
 ## Typography
 
