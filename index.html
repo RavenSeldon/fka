@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#110e18" />
+    <meta
+      name="description"
+      content="Come in from the rain. Put something on. Stay awhile. Four quiet places in an imagined Vancouver, by Ben Amuwo."
+    />
+    <title>FKA / A Little Love ♡</title>
+    <link rel="icon" href="assets/heart.svg" />
+    <link rel="stylesheet" href="css/experience.css" />
+    <script defer src="js/icons.js"></script>
+    <script defer src="js/memory.js"></script>
+    <script defer src="js/player.js"></script>
+    <script defer src="js/experience.js"></script>
+  </head>
+  <body>
+    <div id="world" role="img">
+      <div id="backdrops"></div>
+      <canvas id="weather" aria-hidden="true"></canvas>
+    </div>
+    <div class="shade"></div>
+    <header>
+      <button id="brand" aria-label="About A Little Love">
+        <b>FKA</b><i>A Little Love</i><img src="assets/heart.svg" alt="" />
+      </button>
+      <div class="topTools">
+        <div class="clock">
+          <span data-icon="rain"></span><span>Vancouver</span><em></em><time></time>
+        </div>
+        <button id="full" data-icon="full" aria-label="Enter fullscreen"></button>
+        <button id="settings" data-icon="settings" aria-label="Settings"></button>
+      </div>
+    </header>
+    <main>
+      <section class="location" aria-label="Location">
+        <div class="place">
+          <button id="scenes" aria-label="Choose a scene">
+            <span data-icon="grid"></span> Scenes <span class="rule"></span><span id="number"></span>
+          </button>
+          <div class="heading">
+            <h1 aria-live="polite"></h1>
+            <div class="arrows">
+              <button class="round" id="back" data-icon="left" aria-label="Previous scene"></button>
+              <button class="round" id="forward" data-icon="right" aria-label="Next scene"></button>
+            </div>
+          </div>
+        </div>
+        <nav aria-label="Things to do">
+          <button id="tea"><span class="round" data-icon="tea"></span>Make tea</button>
+          <button id="light"><span class="round" data-icon="light"></span>Lights</button>
+          <button id="window"><span class="round" data-icon="window"></span>Window</button>
+          <button id="letter"><span class="round" data-icon="letter"></span>Love letter</button>
+          <button id="sit"><span class="round" data-icon="heart"></span>Sit together</button>
+        </nav>
+      </section>
+      <section class="player" aria-label="Music player">
+        <button class="track" id="track" aria-label="Open playlist">
+          <img id="cover" alt="" />
+          <span><strong id="song"></strong><small id="artist"></small></span>
+        </button>
+        <div class="controls">
+          <button id="shuffle" data-icon="shuffle" aria-label="Shuffle"></button>
+          <button id="prev" data-icon="prev" aria-label="Previous track"></button>
+          <button id="play" aria-label="Play" data-icon="play"></button>
+          <button id="next" data-icon="next" aria-label="Next track"></button>
+          <button id="repeat" data-icon="repeat" aria-label="Repeat"></button>
+        </div>
+        <div class="timeline">
+          <span id="now">0:00</span
+          ><input type="range" id="seek" min="0" max="1" step=".1" value="0" aria-label="Seek" /><span
+            id="total"
+            >0:00</span
+          >
+        </div>
+        <div class="mixer">
+          <div class="channel">
+            <button id="mute" data-icon="volume" aria-label="Mute music"></button
+            ><input type="range" id="volume" aria-label="Music volume" />
+          </div>
+          <div class="channel">
+            <button id="rain" data-icon="rain" aria-label="Rain ambience"></button
+            ><input type="range" id="rainLevel" aria-label="Rain volume" />
+          </div>
+          <button id="mix" data-icon="sliders" aria-label="Sound levels"></button>
+          <button id="queue" data-icon="queue" aria-label="Playlist"></button>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+    <button id="leave" class="round" hidden aria-label="Show controls" data-icon="close"></button>
+    <dialog id="panel" aria-labelledby="title">
+      <button id="close" class="round" data-icon="close" aria-label="Close"></button>
+      <h2 id="title"></h2>
+      <section id="chooser" hidden></section>
+      <section id="preferences" hidden>
+        <label class="row">Stillness <input id="still" type="checkbox" /></label>
+        <p id="motionNote">Pause the rain, steam and camera movement.</p>
+        <h3>Sound</h3>
+        <div id="levels"></div>
+        <button class="action" id="about">About A Little Love</button>
+      </section>
+      <section id="info" hidden>
+        <p class="intro">Come in from the rain. Put something on. Stay awhile.</p>
+        <p>
+          Four corners of an imagined Vancouver. A place to listen, leave a little love letter or share a
+          quiet moment on the same screen.
+        </p>
+        <p>
+          By <a href="https://benamuwo.me" target="_blank" rel="noopener">Ben Amuwo</a> · BEN.MD<br />A
+          little sister to
+          <a href="https://maitradvaita.com" target="_blank" rel="noopener">Maitrādvaita</a>.
+        </p>
+        <p>
+          Built with Codex. Original illustrations with OpenAI ImageGen and a score made from synthesized
+          sounds. <a href="ASSET-LEDGER.md" target="_blank">Credits</a>
+        </p>
+      </section>
+      <section id="notes" hidden>
+        <p>
+          For you, or someone beside you. Saved only in this browser. Anyone using this browser profile
+          can read it.
+        </p>
+        <textarea rows="7" maxlength="5000" placeholder="Dear…" aria-label="Your letter"></textarea>
+        <div class="actions">
+          <button class="action" id="erase">Erase</button
+          ><button class="action primary" id="save">Save letter</button>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <div id="tracks"></div>
+        <div class="actions">
+          <button class="action primary" id="add">+ Add music</button
+          ><button id="restore" class="action">Add originals</button>
+        </div>
+        <input type="file" id="files" hidden accept="audio/*" multiple />
+        <input type="file" id="config" hidden accept=".json,application/json" />
+        <p>
+          Music stays in this browser. A playlist file saves the order and playback settings. Add the
+          matching audio files again on another device.
+        </p>
+        <div class="actions">
+          <button class="action" id="import">Import playlist</button
+          ><button class="action" id="export">Export playlist</button>
+        </div>
+      </section>
+      <div id="notice" role="status"></div>
+    </dialog>
+    <audio id="music" preload="metadata"></audio>
+    <audio id="drizzle" src="assets/ambience/drizzle.mp3" loop preload="none"></audio>
+  </body>
+</html>

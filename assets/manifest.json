@@ -1,0 +1,105 @@
+{
+  "provenance": "ASSET-LEDGER.md",
+  "files": [
+    {
+      "path": "assets/ambience/drizzle.mp3",
+      "bytes": 673344,
+      "sha256": "0cd2919706c8abd66b4e3c16bcb30a5994653221ccb2e7ced9b98154f2e8a8d6"
+    },
+    {
+      "path": "assets/blade.svg",
+      "bytes": 364,
+      "sha256": "ba90ae1e444db526da68d709ed126d28b52b5a5745954823d70f7887d63ea439"
+    },
+    {
+      "path": "assets/fonts/Dune_Rise.ttf",
+      "bytes": 22964,
+      "sha256": "cb9c956d14b4e743658904484d2e7e7bd6621d16faaafe7d0e47c022f70a99f9"
+    },
+    {
+      "path": "assets/fonts/Fraunces-Italic.ttf",
+      "bytes": 414904,
+      "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01"
+    },
+    {
+      "path": "assets/fonts/Fraunces.ttf",
+      "bytes": 360440,
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb"
+    },
+    {
+      "path": "assets/fonts/OFL-dune-rise.txt",
+      "bytes": 4482,
+      "sha256": "b41af8c84fcc679ee3af7a82b0369d2701e5b8d1034df0a02fbc317c1ab8e98d"
+    },
+    {
+      "path": "assets/fonts/OFL-fraunces.txt",
+      "bytes": 4391,
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "path": "assets/fonts/OFL-spacemono.txt",
+      "bytes": 4392,
+      "sha256": "8e4ee42b2553e1e01504e61cb0d46d148cd8c9e5eacaa3622a7df2d4f2955b9f"
+    },
+    {
+      "path": "assets/fonts/spacemono-400-latin.woff2",
+      "bytes": 9464,
+      "sha256": "e0c8e616bda27642f4c3cebaecff6525d901e73afc8a227cbbb0f2af4810f300"
+    },
+    {
+      "path": "assets/heart.svg",
+      "bytes": 250,
+      "sha256": "8f670e689589c5fa074c8615925614fee0937532c5e160ff1adba8189f6a9668"
+    },
+    {
+      "path": "assets/music/afterglow.mp3",
+      "bytes": 2173248,
+      "sha256": "fb17ce15782034fba6bf2b286fa535dd49fa0b723b23bc3a5749a53510ae817b"
+    },
+    {
+      "path": "assets/music/low-tide.mp3",
+      "bytes": 2079360,
+      "sha256": "21de5d923189594006f671b9f3f3a5506a019e1a9687b9c6142157be22319913"
+    },
+    {
+      "path": "assets/music/night-bus.mp3",
+      "bytes": 2108736,
+      "sha256": "6ece560b911061cdeab46ebea5f28f41b6f240e17a7f03944011f1666f14930c"
+    },
+    {
+      "path": "assets/scenes/home.webp",
+      "bytes": 480296,
+      "sha256": "09756cd303bc87e2945fe9d45e6fb5394e2a6b06d819cf708d3c348c5b18fca7"
+    },
+    {
+      "path": "assets/scenes/room.webp",
+      "bytes": 542958,
+      "sha256": "e2e9126df21edbbfc5eb7388b2633881ebc6b5f88724fed4c182c349c4d904cf"
+    },
+    {
+      "path": "assets/scenes/walk.webp",
+      "bytes": 554922,
+      "sha256": "16d00fe53564f8394012bc3812d2794be04b958e9902c29254228971a173edb6"
+    },
+    {
+      "path": "assets/scenes/water.webp",
+      "bytes": 505574,
+      "sha256": "04b1a45312eb5d4120ebf6e329b60546920cd528358f65f37acda80bd337e813"
+    },
+    {
+      "path": "assets/sleeves/gaze-900.webp",
+      "bytes": 54134,
+      "sha256": "e91212f605a7bc20e0e2bdfd23692fd6b85ab7cb2f760505c03228b0f2ac8ae5"
+    },
+    {
+      "path": "assets/sleeves/guardian-900.webp",
+      "bytes": 37490,
+      "sha256": "22ee8366ddcf7c2ff7f6d5814ad38e3abb2fd83392422ec2fb7b7956effa5df7"
+    },
+    {
+      "path": "assets/sleeves/lagoon-900.webp",
+      "bytes": 56974,
+      "sha256": "623bb71dbb5215f0580a4e951b1f980081460e567467492b05bacbd2b253cd94"
+    }
+  ]
+}
