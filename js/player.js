@@ -1,3 +1,132 @@
+// BEN.MD · Resonance v1. Vendored with the player. Only data crosses sites.
+function resonanceCatalog() {
+  const root =
+    location.hostname === 'benamuwo.me'
+      ? new URL('/resonance/', location.origin)
+      : new URL('https://ravenseldon.github.io/Resonance/');
+  const key = 'ben.resonance.catalog.v1';
+  const tracks = [];
+  const ids = new Set();
+  function decode(data) {
+    if (
+      data?.version !== 1 ||
+      !Array.isArray(data.tracks) ||
+      !data.tracks.length ||
+      data.tracks.length > 2000
+    )
+      throw Error('Invalid catalog');
+    const unique = new Set();
+    return data.tracks.map(({ id, ext, artist, title }) => {
+      if (
+        typeof id !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(id) ||
+        unique.has(id) ||
+        !['mp3', 'm4a'].includes(ext) ||
+        [artist, title].some((s) => typeof s !== 'string' || !s.trim() || s.length > 120)
+      )
+        throw Error('Invalid song');
+      unique.add(id);
+      return { id: 'rs-' + id, artist, title, ext, src: new URL('audio/' + id + '.' + ext, root).href };
+    });
+  }
+  // Additions never reorder a running playlist. Retirements take effect next visit.
+  function append(list) {
+    const added = list.filter((t) => !ids.has(t.id));
+    added.forEach((t) => {
+      ids.add(t.id);
+      tracks.push(t);
+    });
+    return added;
+  }
+  try {
+    append(decode(JSON.parse(localStorage.getItem(key))));
+  } catch {
+    /* optional */
+  }
+  function watch(accept) {
+    let busy = false,
+      last = 0;
+    async function refresh() {
+      if (busy || document.hidden || Date.now() - last < 10000) return;
+      busy = true;
+      last = Date.now();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const response = await fetch(new URL('library.json', root), {
+          signal: controller.signal,
+          cache: 'no-cache',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        const added = append(decode(data));
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {
+          /* optional */
+        }
+        if (added.length) accept(added);
+      } catch {
+        /* Local playlist and active audio remain intact. */
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+      }
+    }
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('online', refresh);
+    window.addEventListener('pageshow', refresh);
+    setInterval(refresh, 90000);
+  }
+  return { tracks, watch };
+}
+
+// The original songs are already bundled. Keep legacy export IDs and cover art.
+const catalog = resonanceCatalog();
+const builtInIds = [
+  'rs-fb17ce15782034fba6bf2b286fa535dd49fa0b723b23bc3a5749a53510ae817b',
+  'rs-21de5d923189594006f671b9f3f3a5506a019e1a9687b9c6142157be22319913',
+  'rs-6ece560b911061cdeab46ebea5f28f41b6f240e17a7f03944011f1666f14930c',
+];
+function sharedTrack(id) {
+  const i = builtInIds.indexOf(id);
+  return i >= 0 ? originals[i] : catalog.tracks.find((t) => t.id === id);
+}
+function renderShelf() {
+  const shelf = $('sharedSongs');
+  if (!shelf) return;
+  shelf.replaceChildren();
+  $('shelf').hidden = !catalog.tracks.length;
+  for (const song of catalog.tracks) {
+    const track = sharedTrack(song.id);
+    const row = document.createElement('button');
+    const queued = state.queue.some((t) => t.id === track.id);
+    row.textContent = (queued ? '✓ ' : '+ ') + song.title + ' · ' + song.artist;
+    row.disabled = queued;
+    row.onclick = () => {
+      state.customQueue = true;
+      state.queue.push(track);
+      updatedQueue();
+      tell(song.title + ' added.');
+    };
+    shelf.append(row);
+  }
+}
+function discoverSongs(additions) {
+  if (!state.customQueue) {
+    for (const song of additions) {
+      const track = sharedTrack(song.id);
+      if (!state.queue.some((t) => t.id === track.id)) state.queue.push(track);
+    }
+    remember();
+    renderQueue();
+  } else renderShelf();
+}
+state.customQueue ??= state.queue.map((t) => t.id).join() !== originals.map((t) => t.id).join();
+
 const music = $('music'),
   rain = $('drizzle');
 let objectURL,
@@ -28,7 +157,7 @@ function playerDisplay() {
       ? 'Resume · ' + seconds(resumeAt)
       : track.local
         ? 'Local music'
-        : 'A Little Love';
+        : track.artist || 'A Little Love';
   press('shuffle', state.shuffle);
   press('repeat', state.repeat !== 'off');
   $('repeat').dataset.mode = state.repeat;
@@ -159,6 +288,13 @@ async function loadTrack(id, play = false, start = 0) {
       return;
     }
     music.src = objectURL = URL.createObjectURL(file);
+  } else if (id.startsWith('rs-')) {
+    const shared = sharedTrack(id);
+    if (!shared) {
+      $('artist').textContent = 'Unavailable · try Next';
+      return;
+    }
+    music.src = shared.src;
   } else music.src = 'assets/music/' + id + '.mp3';
   if (play) playMusic();
 }
@@ -263,6 +399,7 @@ $('repeat').onclick = () => {
 };
 
 function renderQueue() {
+  renderShelf();
   $('tracks').replaceChildren();
   if (!state.queue.length) $('tracks').textContent = 'No tracks yet.';
   $('restore').hidden = originals.every((t) => state.queue.some((s) => s.id === t.id));
@@ -290,6 +427,7 @@ function renderQueue() {
       label(button, name + ' ' + track.title);
       button.disabled = !state.queue[index + dir];
       button.onclick = () => {
+        state.customQueue = true;
         const q = state.queue;
         q.splice(index, 1);
         resetOrder();
@@ -319,6 +457,7 @@ function updatedQueue() {
 $('add').onclick = () => $('files').click();
 $('files').onchange = async () => {
   const files = Array.from($('files').files);
+  if (files.length) state.customQueue = true;
   $('files').value = '';
   for (const file of files) {
     const id = 'file:' + file.size + ':' + file.name;
@@ -359,6 +498,8 @@ $('config').onchange = async () => {
     const queue = [...new Set(c.tracks)].map((id) => {
       const original = originals.find((t) => t.id === id);
       if (original) return original;
+      const shared = sharedTrack(id);
+      if (shared) return shared;
       if (typeof id !== 'string' || !/^file:\d+:.{1,500}$/.test(id)) throw Error();
       return { id, local: true, title: id.replace(/^file:\d+:/, '').replace(/\.[^.]+$/, '') };
     });
@@ -369,6 +510,7 @@ $('config').onchange = async () => {
     )
       return;
     const old = state.queue;
+    state.customQueue = true;
     state.queue = queue;
     state.repeat = ['one', 'all'].includes(c.repeat) ? c.repeat : 'off';
     state.shuffle = c.shuffle === true;
@@ -387,4 +529,10 @@ $('config').onchange = async () => {
   }
 };
 mixLevels();
+discoverSongs(catalog.tracks);
 loadTrack(state.current, false, state.position);
+catalog.watch((added) => {
+  discoverSongs(added);
+  if (state.current?.startsWith('rs-') && !music.getAttribute('src') && sharedTrack(state.current))
+    loadTrack(state.current, false, state.position);
+});

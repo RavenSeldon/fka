@@ -953,3 +953,27 @@ textarea {
 .still * {
   transition: none !important;
 }
+#shelf {
+  margin-top: 14px;
+  color: var(--pink);
+}
+#shelf summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+#sharedSongs {
+  max-height: 23dvh;
+  overflow: auto;
+}
+#sharedSongs button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#sharedSongs button:disabled {
+  color: var(--white);
+  opacity: 0.76;
+}

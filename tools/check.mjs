@@ -126,9 +126,11 @@ for (const engine of [chromium, webkit]) {
         throw error;
       });
     await click('queue');
+    const savedOrder = await p.evaluate(() => state.queue.map((t) => t.id));
     await p.getByRole('button', { name: 'Remove Afterglow' }).click();
     await p.setInputFiles('#config', path);
-    await p.waitForFunction(() => state.queue.length === 4);
+    await p.waitForFunction((size) => state.queue.length === size, savedOrder.length);
+    assert.deepEqual(await p.evaluate(() => state.queue.map((t) => t.id)), savedOrder);
     await p.getByRole('button', { name: 'Remove local-test' }).click();
     await click('close');
     await p.emulateMedia({ reducedMotion: 'reduce' });

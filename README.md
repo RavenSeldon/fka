@@ -21,3 +21,7 @@ Use `node tools/preview.mjs` from the project root and open [the preview](http:/
 For browser checks, run `node tools/check.mjs` with Playwright, Chromium and WebKit installed. PLAYWRIGHT_MODULE can point to a separate Playwright installation. SITE can select another deployment and SCREENSHOTS can point to an existing directory. The checks use temporary browser profiles and the included synthesized rain as an import fixture.
 
 The optional offline render script needs Python, NumPy and LAME. Run `python3 tools/score.py` only when replacing the bundled audio. The website uses the finished MP3 files.
+
+## Resonance
+
+New public songs appear under Playlist → Resonance. Unedited default playlists grow automatically. Reordering, removing, importing a playlist or adding private music keeps your personal queue separate. A check mark means a song is already in your queue. Browser imports never publish. The three originals keep their local paths, old IDs and artwork.
