@@ -1,4 +1,4 @@
-# FKA / A Little Love ♡
+# FKA / A Little Love for ARI ♡
 
 Come in from the rain. Put something on. Stay awhile.
 
@@ -10,7 +10,7 @@ The clock uses Vancouver time. Weather and light are artistic choices. Make tea 
 
 ## Keeping your place
 
-Playback waits for your input on each visit. Click the track or the queue icon to manage your playlist. The browser keeps the current track, position, queue, sound levels, repeat and shuffle settings, room preferences and a single letter in local storage. Imported audio is kept in IndexedDB where available. Removing a track removes its saved audio copy. Clearing site data or using a temporary browser profile can erase your session.
+Fresh visits start quietly. Open the playlist and choose **Continue on…** to take a shared recording and its position to another player. If your browser asks, tap **Resume**. Click the track or the queue icon to manage your playlist. The browser keeps the current track, position, queue, sound levels, repeat and shuffle settings, room preferences and a single letter in local storage. Imported audio is kept in IndexedDB where available. Removing a track removes its saved audio copy. Clearing site data or using a temporary browser profile can erase your session.
 
 Letters are local, unencrypted and visible to anyone using the same browser profile. Other pages served on the same origin can also access browser storage. Avoid sensitive information on a shared device. Playlist JSON includes filenames, sizes, order and playback configuration. It excludes letters and audio. To move an imported track to a different browser, reselect its original file after importing the playlist.
 

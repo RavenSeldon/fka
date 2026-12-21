@@ -214,6 +214,11 @@ nav,
   padding-left: 17px;
   letter-spacing: -0.035em;
 }
+#brand i span {
+  color: #ffb3c7;
+  font-weight: 500;
+  letter-spacing: 0;
+}
 #brand img {
   width: 26px;
   margin-left: -9px;
@@ -665,6 +670,10 @@ textarea {
   }
 }
 @media (max-width: 890px) {
+  #brand i span {
+    display: block;
+    text-align: left;
+  }
   .location {
     align-items: start;
     flex-direction: column;
@@ -719,6 +728,7 @@ textarea {
   #brand i {
     font-size: 17px;
     padding-left: 10px;
+    line-height: 1.15;
   }
   #brand img {
     width: 19px;
