@@ -106,7 +106,7 @@ function resonanceCatalog() {
   return { tracks, watch };
 }
 
-// The original songs are already bundled. Keep legacy export IDs and cover art.
+// The original songs are already bundled. Keep legacy export IDs.
 const catalog = resonanceCatalog();
 const builtInIds = [
   'rs-fb17ce15782034fba6bf2b286fa535dd49fa0b723b23bc3a5749a53510ae817b',
@@ -116,6 +116,29 @@ const builtInIds = [
 function sharedTrack(id) {
   const i = builtInIds.indexOf(id);
   return i >= 0 ? originals[i] : catalog.tracks.find((t) => t.id === id);
+}
+// Resolve by recording so custom order, saved queues and renamed tracks keep their art.
+const sleeves = new Map([
+  ['afterglow', ['tides', 50]],
+  ['low-tide', ['water', 85]],
+  ['night-bus', ['walk', 82]],
+  ['rs-a4454a8281aa3de19087d3497af298c9c12eb05930829d11b2418ee36bcf9bdd', ['dune', 37]], // Fission
+  ['rs-ea3b564fffbb1be444346880e1636b8650da1a8ce1bf0b21e65d05ba16eb9625', ['vision', 54]], // Sirens
+  ['rs-d6748119e5e3d5abab5a9d6b992a958b9de4eb2a0c13fce5b655666fbd929cb8', ['run', 43]], // Mercury
+  ['rs-a9d3ad81235bd2e07d7278d3d51bb9963344ff03158cd43760d1db75c9208ca9', ['tower', 65]], // Lament
+  ['rs-23cef1cb58735a74934a28a4785a8f068a97be1f444d936cf0b4f029b2b471d3', ['home', 48]], // Good
+  ['rs-6eaa26000397fce714f3b09ab1c8d799893d6f6bc1b696759230b6168633c1ed', ['gaze', 50]], // Mind Loaded
+  ['rs-b03a10da890ea4d3a699a6574ae3eb09e0a9fde6e31c4614e80f2022d25584ca', ['keeper', 51]], // Requiem
+  ['rs-a5c0e805b68f52ad9d8368cc577035266b6282ffade0dff189b8d98b454be004', ['room', 99]], // Listen
+]);
+function sleeve(track, img = new Image()) {
+  const [key, focus] = sleeves.get(track?.id) || ['lagoon', 72];
+  img.alt = '';
+  img.style.objectPosition = focus + '% center';
+  img.src = key === 'lagoon' || key === 'gaze'
+    ? 'assets/sleeves/' + key + '-900.webp'
+    : 'assets/scenes/previews/' + key + '.webp';
+  return img;
 }
 function renderShelf() {
   const shelf = $('sharedSongs');
@@ -127,6 +150,7 @@ function renderShelf() {
     const row = document.createElement('button');
     const queued = state.queue.some((t) => t.id === track.id);
     row.textContent = (queued ? '✓ ' : '+ ') + song.title + ' · ' + song.artist;
+    row.prepend(sleeve(track));
     row.disabled = queued;
     row.onclick = () => {
       state.customQueue = true;
@@ -293,8 +317,7 @@ async function loadTrack(id, play = false, start = 0) {
   state.position = resumeAt = start;
   remember();
   $('song').textContent = track?.title || 'Your playlist';
-  $('cover').src = 'assets/sleeves/' + (track?.art || 'lagoon') + '-900.webp';
-  $('cover').style.objectPosition = track?.art === 'lagoon' ? '72% center' : 'center';
+  sleeve(track, $('cover'));
   music.removeAttribute('src');
   music.load();
   playerDisplay();
@@ -433,6 +456,7 @@ function renderQueue() {
     const select = document.createElement('button');
     select.className = 'trackName';
     select.textContent = track.title;
+    select.prepend(sleeve(track));
     select.title = track.title;
     select.setAttribute('aria-current', track.id === state.current);
     select.onclick = () => {

@@ -25,7 +25,56 @@ const scenes = [
     cup: [0.18, 0.677],
     alt: 'A black cat sleeps in a warm loft under sloping windows full of city lights.',
   },
+  {
+    key: 'tides',
+    name: 'Astral Tides',
+    focus: 52,
+    sky: 'stars',
+    verse: 'Even in sleep, I reach for your hand.',
+    alt: 'Ben and Ari sleep beneath a woven quilt while two luminous whales breach a tide of stars.',
+  },
+  {
+    key: 'tower',
+    name: 'The Glass Tower',
+    focus: 60,
+    sky: 'stars',
+    verse: 'He crossed the sky. At her door, he waits.',
+    alt: 'A genie of light and shadow waits for a princess to invite him inside. Their palms meet across the glass.',
+  },
+  {
+    key: 'dune',
+    name: 'Shai-Hulud',
+    focus: 37,
+    sky: 'sand',
+    verse: 'Two Fremen. One very long ride home.',
+    alt: 'Two Fremen ride a sandworm in a lantern-lit carriage beneath two moons.',
+  },
+  {
+    key: 'run',
+    name: 'Ben & Ari',
+    focus: 43,
+    sky: 'rain',
+    verse: 'We stole the night. You picked the music.',
+    alt: 'Ben and Ari laugh as they race across a neon bridge in an open-top car.',
+  },
+  {
+    key: 'keeper',
+    name: 'Keeper of Valhalla',
+    focus: 51,
+    sky: 'still',
+    verse: 'FKA twigs holds the key.',
+    alt: 'A bronze Valkyrie statue of FKA twigs holds a golden key before the gates of Valhalla.',
+  },
+  {
+    key: 'vision',
+    name: 'Vision Kid',
+    focus: 54,
+    sky: 'embers',
+    verse: 'Even here in hell, she looks up.',
+    alt: 'A solitary woman looks up at Vision Kid, a colossal horned demon with a crown of serpents chained between the mountains of hell.',
+  },
 ];
+const sceneNumber = n => String(n).padStart(2, '0');
 const dialog = $('panel');
 const panelNames = {
   chooser: 'Scenes',
@@ -48,6 +97,7 @@ function openPanel(id) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   $('close').focus();
+  if (id === 'chooser') scenes[state.scene].button.scrollIntoView({ block: 'nearest' });
 }
 for (const [button, panel] of Object.entries({
   scenes: 'chooser',
@@ -137,6 +187,20 @@ window.addEventListener('pointermove', (e) => {
   targetX = 6 * (0.5 - e.clientX / innerWidth);
   targetY = 5 * (0.5 - e.clientY / innerHeight);
 });
+function drawSky(sky, t, w, h) {
+  const stars = sky === 'stars';
+  const sand = sky === 'sand';
+  ctx.fillStyle = stars ? '#ffe4f2' : sand ? '#ffcf83' : '#ff8956';
+  for (const [a, b, c] of drops) {
+    const phase = (b + t * (0.000025 + c * 0.000035)) % 1;
+    ctx.globalAlpha = (0.18 + c * 0.58) * Math.sin(phase * Math.PI) ** 2;
+    const radius = 0.4 + c * 1.1;
+    const x = sand ? w * phase : w * a + Math.sin(t * 0.0007 + b * 16) * (stars ? 2 : 14);
+    const y = stars ? b * h : h * (sand ? 0.4 + a * 0.45 : 1 - phase * 0.85);
+    ctx.fillRect(x, y, sand ? radius * 3 : radius, radius);
+  }
+  ctx.globalAlpha = 1;
+}
 function draw(t) {
   frame = requestAnimationFrame(draw);
   if (t - previous < 33) return;
@@ -146,16 +210,22 @@ function draw(t) {
   if (!img.naturalWidth) return;
   const w = canvas.width,
     h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  if (scene.sky && scene.sky !== 'rain') {
+    if (scene.sky !== 'still') drawSky(scene.sky, t, w, h);
+    return;
+  }
   offsetX += (targetX - offsetX) * 0.045;
   offsetY += (targetY - offsetY) * 0.045;
-  $('backdrops').style.transform = 'translate(' + offsetX + 'px,' + offsetY + 'px) scale(1.018)';
+  // Dream panels keep their full framing in Sit together, even when it rains.
+  if (!scene.sky)
+    $('backdrops').style.transform = 'translate(' + offsetX + 'px,' + offsetY + 'px) scale(1.018)';
   const factor = 1.018 * Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const iw = img.naturalWidth * factor,
     ih = img.naturalHeight * factor;
   const focus = scene.panning ? parseFloat(getComputedStyle(img).objectPosition) : scene.view;
   const x = ((w * 1.018 - iw) * focus) / 100 - w * 0.009 + offsetX,
     y = (h - ih) * 0.5 + offsetY;
-  ctx.clearRect(0, 0, w, h);
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(iw, ih);
@@ -214,11 +284,12 @@ function motion() {
   $('still').disabled = media.matches;
   $('motionNote').textContent = media.matches
     ? 'Reduced motion is on in your system settings.'
-    : 'Pause the rain, steam and camera movement.';
+    : 'Pause weather, stars, steam and camera movement.';
   cancelAnimationFrame(frame);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   $('backdrops').style.transform = '';
-  if (!still() && !document.hidden) frame = requestAnimationFrame(draw);
+  if (!still() && !document.hidden && scenes[state.scene].sky !== 'still')
+    frame = requestAnimationFrame(draw);
 }
 $('still').onchange = () => {
   state.still = $('still').checked;
@@ -268,23 +339,45 @@ function go(i) {
   }
   state.scene = (i + scenes.length) % scenes.length;
   const scene = scenes[state.scene];
+  scene.img.fetchPriority = 'high';
   if (!scene.img.src) scene.img.src = scene.src;
   scenes.forEach((s) => {
     s.img.classList.toggle('show', s === scene);
     s.button.setAttribute('aria-current', s === scene);
   });
   $('world').setAttribute('aria-label', scene.alt);
-  $('number').textContent = '0' + (state.scene + 1) + ' / 04';
+  $('world').dataset.scene = scene.key;
+  $('world').style.setProperty('--preview', 'url(' + scene.preview + ')');
+  $('world').style.setProperty('--focus', scene.focus + '%');
+  $('world').classList.toggle('loading', !scene.img.naturalWidth);
+  $('world').style.setProperty('--wash', scene.sky ? 'url(' + scene.preview + ')' : 'none');
+  $('number').textContent = sceneNumber(state.scene + 1) + ' / ' + sceneNumber(scenes.length);
+  $('verse').hidden = !scene.verse;
+  $('verse').textContent = scene.verse || '';
   const heading = document.querySelector('h1');
   heading.textContent = scene.name;
   if (scene.key === 'room') heading.innerHTML = 'The Listening <i>Room</i>';
   roomState();
+  motion();
+  if (scene.img.naturalWidth) warmNeighbours(state.scene);
   if (dialog.open) dialog.close();
+}
+function warmNeighbours(i) {
+  for (const step of [-1, 1]) {
+    const next = scenes[(i + step + scenes.length) % scenes.length];
+    if (!next.img.src) {
+      next.img.fetchPriority = 'low';
+      next.img.src = next.src;
+    }
+  }
 }
 scenes.forEach((s, i) => {
   s.src = 'assets/scenes/' + s.key + '.webp';
+  s.preview = new URL('assets/scenes/previews/' + s.key + '.webp', document.baseURI).href;
   s.img = new Image();
   s.img.alt = '';
+  if (s.sky) s.img.className = 'dream';
+  s.img.decoding = 'async';
   s.img.ontransitionstart = (e) => {
     if (e.propertyName === 'object-position') s.panning = true;
   };
@@ -292,13 +385,23 @@ scenes.forEach((s, i) => {
     if (e.propertyName === 'object-position') s.panning = false;
   };
   s.img.onload = () => {
-    if (i === state.scene) compose();
+    if (i !== state.scene) return;
+    $('world').classList.remove('loading');
+    compose();
+    warmNeighbours(i);
+  };
+  s.img.onerror = () => {
+    if (s.img.getAttribute('src') === s.src) s.img.src = s.preview;
+    else if (i === state.scene) tell('Scene unavailable.');
   };
   s.img.style.setProperty('--pos', s.focus + '%');
   $('backdrops').append(s.img);
   s.button = document.createElement('button');
-  s.button.textContent = s.name;
-  s.button.style.backgroundImage = 'linear-gradient(transparent,#0b0514cf),url(' + s.src + ')';
+  const index = document.createElement('span');
+  index.setAttribute('aria-hidden', 'true');
+  index.textContent = sceneNumber(i + 1);
+  s.button.append(index, s.name);
+  s.button.style.backgroundImage = 'linear-gradient(transparent 32%,#090412eb),url(' + s.preview + ')';
   s.button.style.backgroundPosition = s.focus + '% center';
   s.button.onclick = () => go(i);
   $('chooser').append(s.button);
@@ -357,16 +460,5 @@ document.addEventListener('keydown', (e) => {
     $('play').click();
   }
 });
-go(state.scene);
-motion();
-scenes[state.scene].img
-  .decode()
-  .catch(() => tell('Scene unavailable.'))
-  .then(() => {
-    for (const s of scenes)
-      if (!s.img.src) {
-        s.img.fetchPriority = 'low';
-        s.img.src = s.src;
-      }
-  });
+go(Number.isInteger(state.scene) && scenes[state.scene] ? state.scene : defaults.scene);
 if (volatile) tell('Preferences will last only for this visit.');

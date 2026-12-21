@@ -4,17 +4,33 @@ Concept, creative direction and authorship by [Ben Amuwo](https://benamuwo.com) 
 
 ## Four views of Vancouver
 
-The four WebP backgrounds in `assets/scenes/` were made for this project with OpenAI's built-in ImageGen. The [generation prompts](ART-PROMPTS.md) describe each illustration. The views are fictional. All four were encoded at their original dimensions with libwebp. No photographs or reference images were supplied to the generator.
+The four original WebP backgrounds in `assets/scenes/` were made for this project with OpenAI's built-in ImageGen. The [generation prompts](ART-PROMPTS.md) describe each illustration. The views are fictional. All four were encoded at their original dimensions with libwebp. No photographs or reference images were supplied to the generator.
+
+## Six dreams for Ari
+
+Ben directed six more illustrations made with OpenAI ImageGen. The two portraits draw on Ben’s reference and the illustrated woman from The Listening Room. The gallery uses 480-pixel previews of the ten paintings. The reference photos remain private.
+
+The Glass Tower takes inspiration from Stephen King’s *The Dark Tower*. Shai-Hulud is a tribute to Frank Herbert’s *Dune*. Ben & Ari borrows its sense of speed from *Cyberpunk Edgerunners*. Keeper of Valhalla depicts FKA twigs as a bronze statue. Vision Kid reimagines Ben’s character in a mythic underworld.
 
 ## Record sleeves
 
-Three original illustrations from Ben's Maitrādvaita interiors are distributed as unmodified 900-pixel WebPs. Reused for this project per the author's direction. They have no external runtime dependency. Their source is the 17 December 2026 set in `public/artwork/interiors/`, catalogued in the original project's `docs/INTERIOR-ART.json`. Direction by Ben Amuwo, illustrations by OpenAI ImageGen with Codex. Their square framing is CSS.
+The player frames these illustrations as square covers. The same recording keeps its artwork when the playlist moves.
 
-| Sleeve in assets/sleeves | Track |
+| Recording | Artwork |
 | --- | --- |
-| lagoon-900.webp | Afterglow |
-| guardian-900.webp | Low Tide |
-| gaze-900.webp | Night Bus |
+| Afterglow | Astral Tides |
+| Low Tide | The Waterfront |
+| Night Bus | The Walk |
+| Fission | Shai-Hulud |
+| Sirens | Vision Kid |
+| Mercury | Ben & Ari |
+| Lament | The Glass Tower |
+| Good | Home |
+| Mind Loaded | Gaze |
+| Requiem | Keeper of Valhalla |
+| Listen | The Listening Room |
+
+The three original Maitrādvaita illustrations in `assets/sleeves/` remain unmodified 900-pixel WebPs, reused at Ben’s direction. Gaze accompanies Mind Loaded, Lagoon covers imports and new recordings, and Guardian remains available in the archive. Their source is the 17 December 2026 set in `public/artwork/interiors/`, catalogued in the original project’s `docs/INTERIOR-ART.json`. Direction by Ben Amuwo, illustrations by OpenAI ImageGen with Codex.
 
 ## Audio
 

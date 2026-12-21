@@ -2,9 +2,9 @@
 
 Come in from the rain. Put something on. Stay awhile.
 
-An illustrated Vancouver evening by [Ben Amuwo](https://benamuwo.me). Built with Codex. [Open the sanctuary](https://ravenseldon.github.io/fka/) · [Credits and provenance](ASSET-LEDGER.md)
+An illustrated Vancouver evening by [Ben Amuwo](https://benamuwo.me). Built with Codex. [Open the sanctuary](https://benamuwo.me/fka/) · [Credits and provenance](ASSET-LEDGER.md)
 
-Start in The Listening Room. Select **Scenes** or use the left and right arrows to walk, visit the waterfront or go home. **Sit together** clears the screen until you press Escape or the corner button. Press Space on the background to play or pause. Settings includes Stillness, which also follows the system's reduced-motion preference.
+Start in The Listening Room. Select **Scenes** or use the left and right arrows to explore four Vancouver scenes and six dreams for Ari. The dreams begin with **05 · Astral Tides**. Find the getaway in **08 · Ben & Ari**. **Sit together** clears the screen until you press Escape or the corner button. Press Space on the background to play or pause. Settings includes Stillness, which also follows the system's reduced-motion preference.
 
 The clock uses Vancouver time. Weather and light are artistic choices. Make tea to bring the cup into view on a narrow screen. Each interior remembers its light, tea and window separately. Rain can play on its own, and opening a window lets more of it through.
 
@@ -24,4 +24,4 @@ The optional offline render script needs Python, NumPy and LAME. Run `python3 to
 
 ## Resonance
 
-New public songs appear under Playlist → Resonance. Unedited default playlists grow automatically. Reordering, removing, importing a playlist or adding private music keeps your personal queue separate. A check mark means a song is already in your queue. Browser imports never publish. The three originals keep their local paths, old IDs and artwork. The default eleven-song queue opens with those three, then plays Fission, Sirens, Mercury, Lament, Good, Mind Loaded, Requiem and Listen. The eight linked recordings require network access.
+New public songs appear under Playlist → Resonance. Unedited default playlists grow automatically. Reordering, removing, importing a playlist or adding private music keeps your personal queue separate. A check mark means a song is already in your queue. Browser imports never publish. The three originals keep their local paths and IDs. Each of the eleven recordings has its own illustrated cover in the player, queue and Resonance list. The default eleven-song queue opens with those three, then plays Fission, Sirens, Mercury, Lament, Good, Mind Loaded, Requiem and Listen. The eight linked recordings require network access.

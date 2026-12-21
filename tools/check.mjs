@@ -13,7 +13,9 @@ for (const engine of [chromium, webkit]) {
     const click = (id) => p.click('#' + id);
     const playing = () => p.waitForFunction(() => !music.paused && music.currentTime > 0);
     await p.goto(url);
-    await p.waitForFunction(() => music.duration > 0 && scenes.every((s) => s.img.naturalWidth));
+    await p.waitForFunction(() => music.duration > 0 && scenes[state.scene].img.naturalWidth);
+    assert.equal(await p.locator('#chooser button').count(), 10);
+    assert.equal(await p.textContent('#number'), '02 / 10');
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(800);
     for (const [width, height] of [
@@ -21,6 +23,8 @@ for (const engine of [chromium, webkit]) {
       [1280, 720],
       [1024, 768],
       [844, 390],
+      [667, 375],
+      [568, 320],
       [320, 568],
       [360, 800],
       [412, 915],
@@ -42,6 +46,28 @@ for (const engine of [chromium, webkit]) {
     await click('forward');
     await p.waitForFunction(() => state.scene === 3);
     assert(await p.evaluate((t) => !music.paused && music.currentTime > t && !rain.paused, start));
+    for (let i = 4; i < 10; i++) {
+      await click('forward');
+      await p.waitForFunction(i => state.scene === i && scenes[i].img.naturalWidth > 900, i);
+      assert.equal(await p.textContent('#number'), String(i + 1).padStart(2, '0') + ' / 10');
+      assert.equal(await p.locator('#chooser [aria-current=true]').count(), 1);
+      assert(await p.isHidden('#tea'));
+      assert(await p.isVisible('#verse'));
+      assert(await p.evaluate(() => !music.paused && !rain.paused));
+      await click('sit');
+      assert(await p.evaluate(() => {
+        const rect = scenes[state.scene].img.getBoundingClientRect();
+        return Math.abs(rect.height - innerWidth * 0.563) < 2;
+      }));
+      await p.keyboard.press('Escape');
+    }
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.textContent('h1'), 'The Walk');
+    await p.keyboard.press('ArrowLeft');
+    assert.equal(await p.textContent('#number'), '10 / 10');
+    await click('scenes');
+    await p.locator('#chooser button').nth(3).click();
+    assert(await p.isHidden('#verse'));
     await click('light');
     await click('tea');
     const closed = await p.evaluate(() => rain.volume);
@@ -96,8 +122,13 @@ for (const engine of [chromium, webkit]) {
     await click('next');
     await click('prev');
     await click('queue');
+    await p.waitForFunction(() => [...document.querySelectorAll('.trackName img')].every(img => img.naturalWidth));
+    const covers = await p.locator('.trackName img').evaluateAll(list => list.map(img => img.src));
+    assert(covers.length >= 3);
+    assert.equal(new Set(covers.slice(0, 11)).size, Math.min(covers.length, 11));
     await p.locator('.songRow').first().locator('button').nth(2).click();
     assert.equal(await p.locator('.trackName').first().textContent(), 'Low Tide');
+    assert.equal(await p.locator('.trackName img').first().evaluate(img => img.src), covers[1]);
     const payload = {
       name: 'local-test.mp3',
       mimeType: 'audio/mpeg',

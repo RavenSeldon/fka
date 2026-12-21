@@ -15,3 +15,14 @@ Use case: illustration-story. Create ONE edge-to-edge cinematic 16:9 widescreen 
 ## home.webp
 
 Use case: illustration-story. Create ONE edge-to-edge cinematic 16:9 widescreen hand-painted anime film background with extraordinary craft, a warm, very intimate lo-fi album sleeve brought to life in a Vancouver-inspired cyber-Afrofuturist near future. Fine dark ink contours and painterly cel shading, complex layered atmospheric perspective, soft analogue print grain, luxuriant detail, expressive pools of inky indigo black, luminous night blue and lavender, rose-crimson neon and warm golden orange light. Romantic, thoughtful, unhurried. It's a rainy evening. No captions, no typography, no legible words, no interface, no logos, no border. Keep top and bottom edges in darker shadow. Home. Interior of a soulful small attic apartment in the sky at night. No people. Rain beads on the vast sloped loft windows overlooking a breathtaking deep blue, purple and pink neon cityscape in Vancouver, lights glistening in the distance. Warm pools of light. Big trailing houseplants. On the right, a low cozy bed with rumpled duvet, lush dark indigo pillows, gold and terracotta West African geometric woven throw, cozy reading lights and a small outline pink neon heart light above a record shelf. In the center, a curled up black cat asleep on the bed by the window. On the left a honey-colored paper lantern, shadowy bookshelves, journal and pen, flowers and a small cream teacup by the window. Rose pink ambient lighting. Intimate, welcoming, beautiful and lived in.
+
+## Six dreams for Ari
+
+These condensed art directions describe the new paintings. Each one carries the indigo shadows, warm gold, neon rose and fine ink contours of The Listening Room. Keep the central subjects together for narrow screens. Reserve the lower edge for the player.
+
+- **tides.webp** — Ben and Ari sleep nose to nose under a woven quilt. Its embroidered edges dissolve into the sea. Two whales breach beneath a heart drawn in stars.
+- **tower.webp** — A princess raises her hand at a glass wall. A genie made of shadow and starlight meets her palm from outside and waits. Place one red rose on the balcony.
+- **dune.webp** — Give two Fremen a lantern-lit carriage on the ridged back of Shai-Hulud. Frame the worm's mouth against a violet desert at dusk.
+- **run.webp** — Tilt the horizon on a rainy Vancouver bridge. Ben and Ari laugh in an open roadster, her pink glasses slipping down her nose, a tiny heart trailing behind.
+- **keeper.webp** — A winged bronze Valkyrie holds the key to Valhalla. Sculpt the likeness of FKA twigs in the light of an eclipse, with a golden hall across the water.
+- **vision.webp** — A lone woman looks up from a ledge in hell. Vision Kid towers above her, chained between the mountains, crowned with pale serpents and lit by embers.
